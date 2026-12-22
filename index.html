@@ -16,13 +16,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
     <!-- MÚSICA INVISÍVEL -->
     <audio id="backgroundMusic" autoplay loop preload="auto">
-        <source src="all-of-me.mp3" type="audio/mpeg">
+        <source src="./all-of-me.mp3" type="audio/mpeg">
     </audio>
 
     <!-- FUNDO -->
@@ -44,7 +46,9 @@
 
             <div class="little-heart">♡</div>
 
-            <p class="pre-title">Há algo que gostaria de te dizer...</p>
+            <p class="pre-title">
+                Há algo que gostaria de te dizer...
+            </p>
 
             <h1>Noémia<span>.</span></h1>
 
@@ -74,7 +78,9 @@
 
         <section class="letter-section">
 
-            <div class="section-number">01 — UMA CONFISSÃO</div>
+            <div class="section-number">
+                01 — UMA CONFISSÃO
+            </div>
 
             <article class="letter-card">
 
@@ -131,12 +137,15 @@
 
         </section>
 
-        <!-- MOMENTOS -->
+        <!-- PEQUENOS MOMENTOS -->
         <section class="moments">
 
-            <div class="section-number">02 — PEQUENAS COISAS</div>
+            <div class="section-number">
+                02 — PEQUENAS COISAS
+            </div>
 
-            <h2>O que parece simples<br>
+            <h2>
+                O que parece simples<br>
                 <em>também pode ser especial.</em>
             </h2>
 
@@ -161,12 +170,14 @@
 
         </section>
 
-        <!-- FINAL -->
+        <!-- MENSAGEM FINAL -->
         <section class="final-section">
 
             <div class="final-ornament">✧</div>
 
-            <p class="final-label">03 — E SE...</p>
+            <p class="final-label">
+                03 — E SE...
+            </p>
 
             <h2>
                 Não quero apressar<br>
@@ -190,91 +201,16 @@
 
     <!-- RODAPÉ -->
     <footer>
+
         <div class="footer-line"></div>
+
         <p>ESCRITO COM CARINHO</p>
+
         <h2>Lázaro Jr.</h2>
+
         <span>2026 · Para Noémia ♡</span>
+
     </footer>
-
-    <script>
-
-        // MÚSICA DE FUNDO
-        const music = document.getElementById("backgroundMusic");
-
-        // Tenta iniciar automaticamente
-        function startMusic() {
-            if (music.paused) {
-                music.play().catch(() => {
-                    // O navegador pode exigir uma interação.
-                });
-            }
-        }
-
-        window.addEventListener("load", startMusic);
-
-        // Inicia na primeira interação, sem mostrar controlos.
-        function unlockMusic() {
-            startMusic();
-            document.removeEventListener("pointerdown", unlockMusic);
-            document.removeEventListener("keydown", unlockMusic);
-            document.removeEventListener("touchstart", unlockMusic);
-        }
-
-        document.addEventListener("pointerdown", unlockMusic);
-        document.addEventListener("keydown", unlockMusic);
-        document.addEventListener("touchstart", unlockMusic, { passive: true });
-
-        // PARTÍCULAS
-        const stars = document.getElementById("stars");
-
-        for (let i = 0; i < 55; i++) {
-            const star = document.createElement("span");
-            star.className = "star";
-            star.style.left = Math.random() * 100 + "%";
-            star.style.top = Math.random() * 100 + "%";
-            star.style.animationDelay = Math.random() * 5 + "s";
-            stars.appendChild(star);
-        }
-
-        // CORAÇÕES FLUTUANTES
-        const hearts = document.getElementById("hearts");
-
-        function createHeart() {
-            const heart = document.createElement("span");
-
-            heart.className = "floating-heart";
-            heart.textContent = Math.random() > 0.5 ? "♡" : "♥";
-
-            heart.style.left = Math.random() * 100 + "vw";
-            heart.style.animationDuration = (9 + Math.random() * 9) + "s";
-            heart.style.fontSize = (12 + Math.random() * 15) + "px";
-
-            hearts.appendChild(heart);
-
-            setTimeout(() => heart.remove(), 18000);
-        }
-
-        setInterval(createHeart, 1400);
-
-        // ENTRADA SUAVE DOS ELEMENTOS
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("visible");
-                }
-            });
-        }, {
-            threshold: 0.12
-        });
-
-        document.querySelectorAll(
-            ".letter-card, .section-number, .moments h2, .moment, .final-section"
-        ).forEach(element => {
-            element.classList.add("reveal");
-            observer.observe(element);
-        });
-
-    </script>
 
 </body>
 </html>

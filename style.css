@@ -1,11 +1,11 @@
 
 /* =====================================
-   PARA NOÉMIA — ESTILO PRINCIPAL
+   PARA NOÉMIA — DESIGN
+   Autor: Lázaro Jr.
 ===================================== */
 
 :root {
     --background: #130b12;
-    --wine: #291522;
     --pink: #e8a8b8;
     --gold: #c9a879;
     --cream: #f3e9e5;
@@ -29,6 +29,8 @@ body {
     overflow-x: hidden;
 }
 
+/* FUNDO */
+
 .background {
     position: fixed;
     inset: 0;
@@ -50,7 +52,7 @@ body {
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
 }
 
-/* ESTRELAS */
+/* ESTRELAS E CORAÇÕES */
 
 #stars,
 #hearts {
@@ -82,8 +84,6 @@ body {
     }
 }
 
-/* CORAÇÕES */
-
 .floating-heart {
     position: absolute;
     bottom: -40px;
@@ -111,8 +111,8 @@ body {
 /* ABERTURA */
 
 .hero {
-    min-height: 100svh;
     min-height: 100vh;
+    min-height: 100svh;
 
     display: flex;
     flex-direction: column;
@@ -256,7 +256,7 @@ body {
     color: #a28c9a;
 }
 
-/* SECÇÕES */
+/* CARTA */
 
 .letter-section {
     padding: 110px 20px 130px;
@@ -269,8 +269,6 @@ body {
     letter-spacing: 4px;
     margin-bottom: 35px;
 }
-
-/* CARTA */
 
 .letter-card {
     max-width: 760px;
@@ -401,7 +399,7 @@ body {
     margin-top: 12px;
 }
 
-/* MOMENTOS */
+/* PEQUENOS MOMENTOS */
 
 .moments {
     padding: 90px 20px 130px;
@@ -457,7 +455,7 @@ body {
     color: #d9cbd3;
 }
 
-/* FINAL */
+/* MENSAGEM FINAL */
 
 .final-section {
     padding: 140px 20px;
@@ -631,6 +629,7 @@ footer span {
 /* ACESSIBILIDADE */
 
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {

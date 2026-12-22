@@ -1,62 +1,50 @@
 
-// ==========================================
-// PARA NOÉMIA
-// JavaScript — Lázaro Jr.
-// ==========================================
-
-
-// 1. MÚSICA DE FUNDO
-// Sem botões, sem controlos e sem nome visível.
+// ====================================
+// PARA NOÉMIA — SISTEMA DE MÚSICA
+// ====================================
 
 const music = document.getElementById("backgroundMusic");
 
 if (music) {
 
-    music.volume = 0.8;
+    music.volume = 1;
+    music.loop = true;
+    music.preload = "auto";
 
-    let musicStarted = false;
+    function playMusic() {
 
-    async function startMusic() {
+        if (!music.paused) return;
 
-        if (musicStarted) return;
+        const attempt = music.play();
 
-        try {
-
-            await music.play();
-
-            musicStarted = true;
-
-            removeMusicListeners();
-
-            console.log("Música iniciada com sucesso!");
-
-        } catch (error) {
-
-            console.log(
-                "A reprodução automática foi bloqueada. Aguardando interação."
-            );
-
+        if (attempt !== undefined) {
+            attempt
+                .then(() => {
+                    console.log("Música a tocar!");
+                })
+                .catch(error => {
+                    console.error("Erro na música:", error);
+                });
         }
     }
 
-    function removeMusicListeners() {
+    // Tentativa automática
+    window.addEventListener("load", playMusic);
 
-        document.removeEventListener("pointerdown", startMusic);
-        document.removeEventListener("keydown", startMusic);
+    // Tentar novamente em qualquer interação
+    document.addEventListener("click", playMusic);
+    document.addEventListener("touchend", playMusic);
+    document.addEventListener("pointerup", playMusic);
+    document.addEventListener("keydown", playMusic);
 
-    }
-
-    // Primeira tentativa automática
-    window.addEventListener("load", startMusic);
-
-    // Alternativa: primeiro toque ou clique em qualquer parte
-    document.addEventListener("pointerdown", startMusic);
-    document.addEventListener("keydown", startMusic);
-
+    // Carregar o áudio
+    music.load();
 }
 
 
-// 2. CRIAR ESTRELAS
+// ====================================
+// ESTRELAS
+// ====================================
 
 const stars = document.getElementById("stars");
 
@@ -67,21 +55,18 @@ if (stars) {
         const star = document.createElement("span");
 
         star.className = "star";
-
         star.style.left = Math.random() * 100 + "%";
         star.style.top = Math.random() * 100 + "%";
-
-        star.style.animationDelay =
-            Math.random() * 5 + "s";
+        star.style.animationDelay = Math.random() * 5 + "s";
 
         stars.appendChild(star);
-
     }
-
 }
 
 
-// 3. CORAÇÕES FLUTUANTES
+// ====================================
+// CORAÇÕES FLUTUANTES
+// ====================================
 
 const hearts = document.getElementById("hearts");
 
@@ -92,73 +77,50 @@ function createHeart() {
     const heart = document.createElement("span");
 
     heart.className = "floating-heart";
+    heart.textContent = Math.random() > 0.5 ? "♡" : "♥";
 
-    heart.textContent =
-        Math.random() > 0.5 ? "♡" : "♥";
-
-    heart.style.left =
-        Math.random() * 100 + "vw";
-
-    heart.style.animationDuration =
-        (9 + Math.random() * 9) + "s";
-
-    heart.style.fontSize =
-        (12 + Math.random() * 15) + "px";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (9 + Math.random() * 9) + "s";
+    heart.style.fontSize = (12 + Math.random() * 15) + "px";
 
     hearts.appendChild(heart);
 
-    setTimeout(() => {
-
-        heart.remove();
-
-    }, 18000);
-
+    setTimeout(() => heart.remove(), 18000);
 }
 
 setInterval(createHeart, 1400);
 
 
-// 4. ANIMAÇÕES DE ENTRADA
+// ====================================
+// ANIMAÇÕES DE ENTRADA
+// ====================================
 
 if ("IntersectionObserver" in window) {
 
-    const observer = new IntersectionObserver(
+    const observer = new IntersectionObserver(entries => {
 
-        (entries) => {
+        entries.forEach(entry => {
 
-            entries.forEach(entry => {
+            if (entry.isIntersecting) {
 
-                if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
 
-                    entry.target.classList.add("visible");
+            }
 
-                    observer.unobserve(entry.target);
+        });
 
-                }
-
-            });
-
-        },
-
-        {
-            threshold: 0.12
-        }
-
-    );
+    }, {
+        threshold: 0.12
+    });
 
     document.querySelectorAll(
         ".letter-card, .section-number, .moments h2, .moment, .final-section"
     ).forEach(element => {
 
         element.classList.add("reveal");
-
         observer.observe(element);
 
     });
 
 }
-
-
-// ==========================================
-// FIM DO JAVASCRIPT
-// ==========================================

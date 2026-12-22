@@ -1,0 +1,642 @@
+
+/* =====================================
+   PARA NOÉMIA — ESTILO PRINCIPAL
+===================================== */
+
+:root {
+    --background: #130b12;
+    --wine: #291522;
+    --pink: #e8a8b8;
+    --gold: #c9a879;
+    --cream: #f3e9e5;
+    --muted: #a99aa2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -4;
+
+    background:
+        radial-gradient(ellipse at 15% 20%, #51243b66, transparent 45%),
+        radial-gradient(ellipse at 85% 75%, #4b234255, transparent 45%),
+        linear-gradient(135deg, #130b12, #1b101a 50%, #130b12);
+}
+
+.noise {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    opacity: .13;
+    pointer-events: none;
+
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+}
+
+/* ESTRELAS */
+
+#stars,
+#hearts {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #f6d6d9;
+    border-radius: 50%;
+    animation: twinkle 4s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: .15;
+        transform: scale(.7);
+    }
+
+    50% {
+        opacity: .8;
+        transform: scale(1.5);
+    }
+}
+
+/* CORAÇÕES */
+
+.floating-heart {
+    position: absolute;
+    bottom: -40px;
+    color: var(--pink);
+    opacity: 0;
+    animation: floatHeart linear forwards;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .35;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+/* ABERTURA */
+
+.hero {
+    min-height: 100svh;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    padding: 40px 22px;
+    text-align: center;
+}
+
+.top-label {
+    position: absolute;
+    top: 45px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: var(--gold);
+}
+
+.top-label span {
+    width: 25px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.hero-content {
+    max-width: 700px;
+    animation: appear 1.8s ease both;
+}
+
+.little-heart {
+    font-family: serif;
+    font-size: 35px;
+    color: var(--pink);
+    margin-bottom: 24px;
+    animation: heartbeat 2.5s infinite;
+}
+
+@keyframes heartbeat {
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+.pre-title {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 5px;
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(85px, 18vw, 155px);
+    font-weight: 400;
+    letter-spacing: -5px;
+    line-height: 1.15;
+
+    background: linear-gradient(
+        120deg,
+        #f6d8df,
+        #d99aaf,
+        #e8c9a2
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+
+    filter: drop-shadow(0 0 35px #e8a5b522);
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero-line {
+    height: 1px;
+    width: 75px;
+    background: var(--gold);
+    margin: 20px auto 25px;
+}
+
+.hero-description {
+    max-width: 400px;
+    margin: auto;
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 2;
+    color: #cbbdc5;
+}
+
+.open-letter {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+
+    margin-top: 42px;
+    padding: 16px 25px;
+
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    border: 1px solid #c9a87966;
+    border-radius: 2px;
+
+    transition: .4s;
+}
+
+.open-letter:hover {
+    background: #c9a87919;
+    border-color: var(--gold);
+    transform: translateY(-4px);
+}
+
+.arrow {
+    color: var(--gold);
+    font-size: 18px;
+    animation: arrowDown 1.5s infinite;
+}
+
+@keyframes arrowDown {
+    50% {
+        transform: translateY(5px);
+    }
+}
+
+.bottom-note {
+    position: absolute;
+    bottom: 32px;
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: #a28c9a;
+}
+
+/* SECÇÕES */
+
+.letter-section {
+    padding: 110px 20px 130px;
+}
+
+.section-number {
+    text-align: center;
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 4px;
+    margin-bottom: 35px;
+}
+
+/* CARTA */
+
+.letter-card {
+    max-width: 760px;
+    margin: auto;
+    position: relative;
+
+    padding: clamp(35px, 8vw, 85px);
+
+    background:
+        linear-gradient(145deg, #f5e9e60c, #ffffff03);
+
+    border: 1px solid #c9a87940;
+
+    box-shadow:
+        0 30px 100px #0005,
+        inset 0 0 50px #e8a5b506;
+}
+
+.letter-card::before,
+.letter-card::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-color: #c9a87988;
+    border-style: solid;
+}
+
+.letter-card::before {
+    top: 13px;
+    left: 13px;
+    border-width: 1px 0 0 1px;
+}
+
+.letter-card::after {
+    bottom: 13px;
+    right: 13px;
+    border-width: 0 1px 1px 0;
+}
+
+.card-decoration {
+    text-align: center;
+    color: var(--gold);
+    font-size: 20px;
+}
+
+.top-decoration {
+    margin-bottom: 28px;
+}
+
+.bottom-decoration {
+    margin-top: 30px;
+}
+
+.letter-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.letter-heading span {
+    font-size: 11px;
+    color: var(--muted);
+    font-style: italic;
+}
+
+.letter-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(37px, 8vw, 55px);
+    font-weight: 400;
+    color: var(--pink);
+    margin: 12px 0;
+}
+
+.heading-line,
+.ending-line {
+    width: 55px;
+    height: 1px;
+    background: var(--gold);
+    margin: 20px auto;
+}
+
+.letter-body p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(19px, 3vw, 22px);
+    font-weight: 400;
+    line-height: 1.95;
+    color: #e5d9df;
+    margin-bottom: 27px;
+    text-align: left;
+}
+
+.letter-body p:first-child::first-letter {
+    float: left;
+    font-size: 65px;
+    line-height: .8;
+    color: var(--pink);
+    padding: 9px 9px 0 0;
+}
+
+.letter-ending {
+    margin-top: 55px;
+    text-align: right;
+}
+
+.letter-ending .ending-line {
+    margin-left: auto;
+    margin-right: 0;
+}
+
+.letter-ending p {
+    color: var(--muted);
+    font-size: 12px;
+    font-style: italic;
+}
+
+.letter-ending h3 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--pink);
+    font-size: 36px;
+    font-style: italic;
+    font-weight: 500;
+}
+
+.ending-heart {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 23px;
+    margin-top: 12px;
+}
+
+/* MOMENTOS */
+
+.moments {
+    padding: 90px 20px 130px;
+    text-align: center;
+}
+
+.moments h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(35px, 7vw, 60px);
+    line-height: 1.35;
+    font-weight: 400;
+    margin: 25px auto 65px;
+}
+
+.moments h2 em {
+    color: var(--pink);
+}
+
+.moments-grid {
+    max-width: 900px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.moment {
+    padding: 35px 20px;
+    border: 1px solid #c9a87933;
+    background: #ffffff05;
+    transition: .4s;
+}
+
+.moment:hover {
+    transform: translateY(-7px);
+    border-color: #c9a87988;
+    background: #ffffff09;
+}
+
+.moment-icon {
+    display: block;
+    font-family: serif;
+    font-size: 35px;
+    color: var(--pink);
+    margin-bottom: 20px;
+}
+
+.moment p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    line-height: 1.5;
+    color: #d9cbd3;
+}
+
+/* FINAL */
+
+.final-section {
+    padding: 140px 20px;
+    text-align: center;
+
+    background:
+        radial-gradient(ellipse at center, #54263b44, transparent 65%);
+}
+
+.final-ornament {
+    color: var(--gold);
+    font-size: 28px;
+    margin-bottom: 35px;
+}
+
+.final-label {
+    font-size: 9px;
+    letter-spacing: 5px;
+    color: var(--gold);
+    margin-bottom: 35px;
+}
+
+.final-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 8vw, 75px);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.final-message {
+    margin-top: 25px;
+    color: #c9bac3;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.final-message em {
+    color: var(--pink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+}
+
+.final-heart {
+    margin: 35px auto;
+    color: var(--pink);
+    font-size: 35px;
+    animation: heartbeat 2s infinite;
+}
+
+.final-signature {
+    color: var(--muted);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-style: italic;
+}
+
+/* RODAPÉ */
+
+footer {
+    padding: 50px 20px 65px;
+    text-align: center;
+}
+
+.footer-line {
+    width: 50px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 30px;
+}
+
+footer p {
+    color: var(--gold);
+    font-size: 8px;
+    letter-spacing: 4px;
+}
+
+footer h2 {
+    margin: 15px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-style: italic;
+    color: var(--pink);
+    font-weight: 400;
+}
+
+footer span {
+    color: #897783;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* ANIMAÇÕES */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* TELEMÓVEIS */
+
+@media (max-width: 650px) {
+
+    .top-label {
+        top: 30px;
+        font-size: 8px;
+        letter-spacing: 3px;
+    }
+
+    .hero h1 {
+        letter-spacing: -3px;
+    }
+
+    .bottom-note {
+        font-size: 7px;
+        letter-spacing: 2px;
+    }
+
+    .letter-section {
+        padding: 75px 15px;
+    }
+
+    .letter-card {
+        padding: 40px 25px;
+    }
+
+    .letter-heading {
+        margin-bottom: 40px;
+    }
+
+    .letter-body p {
+        font-size: 19px;
+        line-height: 1.85;
+    }
+
+    .moments {
+        padding: 75px 18px;
+    }
+
+    .moments-grid {
+        grid-template-columns: 1fr;
+        max-width: 380px;
+    }
+
+    .moment {
+        padding: 27px 20px;
+    }
+
+    .final-section {
+        padding: 100px 20px;
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}

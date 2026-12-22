@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#160e19">
+
 <title>Para Noémia ❤️</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,7 +36,6 @@ body {
     overflow-x: hidden;
 }
 
-/* FUNDO */
 .background {
     position: fixed;
     inset: 0;
@@ -54,6 +54,7 @@ body {
     z-index: -1;
 }
 
+/* CORAÇÕES */
 .heart {
     position: absolute;
     bottom: -30px;
@@ -147,7 +148,6 @@ body {
     border: 1px solid #d9b77e44;
     border-radius: 8px;
     box-shadow: 0 20px 80px #0005;
-    position: relative;
 }
 
 .letter::before {
@@ -193,22 +193,23 @@ body {
     padding-right: 8px;
 }
 
-.letter .signature {
+.signature {
     text-align: right;
+    font-family: 'Playfair Display', serif;
     font-style: italic;
     color: var(--pink);
     font-size: 23px;
     margin-top: 45px;
 }
 
-.letter .final-heart {
+.final-heart {
     text-align: center;
     color: var(--pink);
     font-size: 25px;
     margin-top: 35px;
 }
 
-/* FRASE FINAL */
+/* MENSAGEM FINAL */
 .final-section {
     min-height: 65vh;
     display: flex;
@@ -240,7 +241,7 @@ body {
     font-style: italic;
 }
 
-.final-section .heart-big {
+.heart-big {
     color: var(--pink);
     font-size: 35px;
     margin-top: 35px;
@@ -251,44 +252,9 @@ body {
     50% { transform: scale(1.25); }
 }
 
-/* MÚSICA */
-.music-control {
-    position: fixed;
-    bottom: 22px;
-    right: 20px;
-    z-index: 10;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 17px;
-    border: 1px solid #d9b77e77;
-    border-radius: 40px;
-    background: #241724eF;
-    backdrop-filter: blur(10px);
-}
-
-.music-control button {
-    background: none;
-    border: none;
-    color: var(--pink);
-    font-size: 19px;
-    cursor: pointer;
-}
-
-.music-info {
-    font-size: 9px;
-    color: #e9dce3;
-    line-height: 1.6;
-}
-
-.music-info span {
-    display: block;
-    color: var(--gold);
-}
-
 footer {
     text-align: center;
-    padding: 30px 15px 100px;
+    padding: 30px 15px 50px;
     font-size: 10px;
     color: #a58d9d;
     letter-spacing: 2px;
@@ -298,6 +264,7 @@ footer {
     .letter p {
         font-size: 16px;
     }
+
     .letter-section {
         padding: 40px 15px 70px;
     }
@@ -310,9 +277,17 @@ footer {
 <div class="background"></div>
 <div id="particles"></div>
 
+<!-- MÚSICA DE FUNDO INVISÍVEL -->
+<audio id="music" loop preload="auto">
+    <source src="all-of-me.mp3" type="audio/mpeg">
+</audio>
+
 <!-- ABERTURA -->
 <section class="hero">
-    <div class="eyebrow">Uma pequena dedicatória</div>
+
+    <div class="eyebrow">
+        Uma pequena dedicatória
+    </div>
 
     <h1>
         Noémia
@@ -325,61 +300,68 @@ footer {
         passam a significar muito.
     </p>
 
-    <a href="#carta" class="scroll-btn">
+    <a href="#carta" class="scroll-btn" id="openLetter">
         ABRIR ESTA CARTA ↓
     </a>
+
 </section>
 
 <!-- DECLARAÇÃO -->
 <section class="letter-section" id="carta">
 
-<div class="letter">
+    <div class="letter">
 
-    <h2>Para ti, Noémia</h2>
-    <div class="subtitle">Escrito com carinho</div>
+        <h2>Para ti, Noémia</h2>
 
-    <p>
-        Desde que comecei a conhecer-te, há qualquer coisa em ti que me faz querer ficar mais um pouco. Mais um minuto de conversa. Mais um sorriso. Mais uma oportunidade de te descobrir.
-    </p>
+        <div class="subtitle">
+            Escrito com carinho
+        </div>
 
-    <p>
-        Há momentos pequenos que ficam comigo muito depois de terminarem. Como comermos tiras de frango com batatas, ou tomarmos sorvete sem guardanapo. Coisas simples, mas contigo sobem a muito mais. E, aos poucos, percebo que tu te tornaste uma dessas pessoas em quem penso mesmo quando não estou à procura de pensar em ninguém.
-    </p>
+        <p>
+            Desde que comecei a conhecer-te, há qualquer coisa em ti que me faz querer ficar mais um pouco. Mais um minuto de conversa. Mais um sorriso. Mais uma oportunidade de te descobrir.
+        </p>
 
-    <p>
-        Eu sei que ainda tens as tuas dúvidas. E respeito isso. Não quero pedir-te que confies em mim só porque fiz algo bonito ou porque encontrei as palavras certas. Quero que, com o tempo, as minhas atitudes te mostrem quem sou e o que sinto.
-    </p>
+        <p>
+            Há momentos pequenos que ficam comigo muito depois de terminarem. Como comermos tiras de frango com batatas, ou tomarmos sorvete sem guardanapo. Coisas simples, mas contigo sobem a muito mais. E, aos poucos, percebo que tu te tornaste uma dessas pessoas em quem penso mesmo quando não estou à procura de pensar em ninguém.
+        </p>
 
-    <p>
-        Não estou à procura de algo passageiro contigo. Gostava de te conhecer de verdade: nos dias leves, nos dias difíceis, nos teus sonhos, nas tuas pequenas manias. Gostava de construir algo bonito, se também for isso que desejares.
-    </p>
+        <p>
+            Eu sei que ainda tens as tuas dúvidas. E respeito isso. Não quero pedir-te que confies em mim só porque fiz algo bonito ou porque encontrei as palavras certas. Quero que, com o tempo, as minhas atitudes te mostrem quem sou e o que sinto.
+        </p>
 
-    <p>
-        Não precisas de me dar nenhuma resposta agora. Fiz isto porque queria que soubesses que és especial para mim, e porque gosto de te ver sorrir.
-    </p>
+        <p>
+            Não estou à procura de algo passageiro contigo. Gostava de te conhecer de verdade: nos dias leves, nos dias difíceis, nos teus sonhos, nas tuas pequenas manias. Gostava de construir algo bonito, se também for isso que desejares.
+        </p>
 
-    <p>
-        Se um dia os nossos caminhos se tornarem um só, quero que seja porque ambos escolhemos estar ali.
-    </p>
+        <p>
+            Não precisas de me dar nenhuma resposta agora. Fiz isto porque queria que soubesses que és especial para mim, e porque gosto de te ver sorrir.
+        </p>
 
-    <p>
-        Até lá, espero continuar a ter a sorte de te conhecer.
-    </p>
+        <p>
+            Se um dia os nossos caminhos se tornarem um só, quero que seja porque ambos escolhemos estar ali.
+        </p>
 
-    <div class="signature">
-        Com carinho,<br>
-        Lázaro Jr.
+        <p>
+            Até lá, espero continuar a ter a sorte de te conhecer.
+        </p>
+
+        <div class="signature">
+            Com carinho,<br>
+            Lázaro Jr.
+        </div>
+
+        <div class="final-heart">♡</div>
+
     </div>
 
-    <div class="final-heart">♡</div>
-
-</div>
 </section>
 
-<!-- MENSAGEM FINAL -->
+<!-- FINAL -->
 <section class="final-section">
 
-    <div class="small">E, acima de tudo...</div>
+    <div class="small">
+        E, acima de tudo...
+    </div>
 
     <h2>
         Não quero apressar a nossa história.
@@ -395,47 +377,33 @@ footer {
     FEITO COM CARINHO · LÁZARO JR. · 2026
 </footer>
 
-<!-- MÚSICA -->
-<audio id="music" loop preload="none">
-    <source src="assets/all-of-me.mp3" type="audio/mpeg">
-</audio>
-
-<div class="music-control">
-    <button id="musicBtn" aria-label="Reproduzir música">▶</button>
-    <div class="music-info">
-        All of Me
-        <span>John Legend · Para Noémia</span>
-    </div>
-</div>
-
 <script>
-// CONTROLO DA MÚSICA
-const music = document.getElementById("music");
-const musicBtn = document.getElementById("musicBtn");
 
-musicBtn.addEventListener("click", async () => {
-    if (music.paused) {
-        try {
-            await music.play();
-            musicBtn.textContent = "Ⅱ";
-        } catch (error) {
-            alert("Não foi possível reproduzir a música. Verifica o ficheiro MP3.");
-        }
-    } else {
-        music.pause();
-        musicBtn.textContent = "▶";
-    }
+// MÚSICA
+const music = document.getElementById("music");
+const openLetter = document.getElementById("openLetter");
+
+// Tentar reprodução automática
+window.addEventListener("load", () => {
+    music.play().catch(() => {
+        console.log("A música aguarda interação.");
+    });
 });
 
-music.addEventListener("ended", () => {
-    musicBtn.textContent = "▶";
+// Iniciar música quando abrir a carta
+openLetter.addEventListener("click", () => {
+    music.play().catch(error => {
+        console.log("Não foi possível iniciar a música:", error);
+    });
 });
 
 // CORAÇÕES FLUTUANTES
 const particles = document.getElementById("particles");
 
 function createHeart() {
+
     const heart = document.createElement("div");
+
     heart.className = "heart";
     heart.textContent = Math.random() > .5 ? "♡" : "♥";
 
@@ -445,10 +413,13 @@ function createHeart() {
 
     particles.appendChild(heart);
 
-    setTimeout(() => heart.remove(), 16000);
+    setTimeout(() => {
+        heart.remove();
+    }, 16000);
 }
 
 setInterval(createHeart, 900);
+
 </script>
 
 </body>

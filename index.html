@@ -22,6 +22,34 @@
 
 <body>
 
+  <nav class="chapter-nav" aria-label="Navegação dos capítulos">
+    <details>
+      <summary>♡ Escolher capítulo</summary>
+      <div class="chapter-options">
+        <button type="button" data-chapter="one" aria-pressed="true">Capítulo 1 · Uma confissão</button>
+        <button type="button" data-chapter="two" aria-pressed="false">Capítulo 2 · Oficialmente namorados</button>
+      </div>
+    </details>
+  </nav>
+  <style>
+    .chapter-nav{position:fixed;z-index:9999;top:16px;right:16px;font-family:'DM Sans',Arial,sans-serif}
+    .chapter-nav details{position:relative}
+    .chapter-nav summary{list-style:none;cursor:pointer;border:1px solid #e6bac5;background:rgba(35,19,29,.94);color:#fff4f5;padding:13px 17px;border-radius:30px;font-size:12px;letter-spacing:.04em;box-shadow:0 8px 28px #0003;backdrop-filter:blur(10px)}
+    .chapter-nav summary::-webkit-details-marker{display:none}
+    .chapter-options{position:absolute;right:0;top:calc(100% + 9px);width:min(290px,85vw);padding:8px;background:#fff9f7;border:1px solid #e7cbd1;box-shadow:0 12px 35px #0003;border-radius:14px}
+    .chapter-options button{display:block;width:100%;border:0;background:transparent;color:#573849;text-align:left;padding:13px 12px;border-radius:9px;font:12px 'DM Sans',Arial,sans-serif;cursor:pointer}
+    .chapter-options button:hover,.chapter-options button[aria-pressed="true"]{background:#f1e0e4;color:#713b50}
+    .chapter-view[hidden]{display:none!important}
+    .hero{background-image:linear-gradient(120deg,rgba(19,11,18,.82),rgba(44,22,34,.7)),url('assets/capitulo-1.jpg')!important;background-size:cover!important;background-position:center 35%!important}
+    #capitulo-dois{background-image:linear-gradient(145deg,rgba(25,13,21,.92),rgba(66,36,52,.83)),url('assets/noite-velas.jpg')!important;background-size:cover!important;background-position:center!important;background-attachment:scroll!important}
+    #capitulo-dois .c2-memory{position:relative;overflow:hidden;text-align:left;background:rgba(255,250,248,.1);backdrop-filter:blur(3px);border-radius:5px;padding:28px}
+    #capitulo-dois .c2-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px auto 0;max-width:700px}
+    #capitulo-dois .c2-gallery img{width:100%;height:250px;object-fit:cover;display:block;border:5px solid #fff8f3;box-shadow:0 12px 28px #0004}
+    #capitulo-dois .c2-memory .c2-photo{width:100%;max-height:360px;object-fit:cover;display:block;margin:20px auto 0;border:6px solid #fff8f3;box-shadow:0 12px 28px #0004}
+    @media(max-width:600px){.chapter-nav{top:10px;right:10px}.chapter-nav summary{padding:11px 13px;font-size:11px}#capitulo-dois .c2-gallery{grid-template-columns:1fr}#capitulo-dois .c2-gallery img{height:300px}}
+  </style>
+
+
     <!-- MÚSICA INVISÍVEL -->
     <audio id="backgroundMusic" autoplay loop preload="auto">
         <source src="./all-of-me.mp3" type="audio/mpeg">
@@ -33,6 +61,7 @@
     <div id="stars"></div>
     <div id="hearts"></div>
 
+    <div id="chapter-one" class="chapter-view">
     <!-- ABERTURA -->
     <header class="hero">
 
@@ -197,6 +226,9 @@
 
         </section>
 
+    </div>
+
+    <div id="chapter-two" class="chapter-view" hidden>
     <!-- CAPÍTULO 2 — OFICIALMENTE NAMORADOS -->
     <section id="capitulo-dois" aria-labelledby="c2-title">
       <style>
@@ -223,6 +255,10 @@
         <h2 id="c2-title">Oficialmente,<br>nós. <span class="c2-heart">♡</span></h2>
         <p class="c2-lead">A nossa história ganhou uma nova página. Aquilo que começou com vontade de te conhecer transformou-se numa relação que hoje tenho a felicidade de chamar nossa.</p>
 
+        <div class="c2-gallery" aria-label="Fotografias deste capítulo">
+          <img src="assets/capitulo-1.jpg" alt="Noémia e Lázaro juntos" loading="lazy">
+          <img src="assets/capitulo-2.jpg" alt="Noémia e Lázaro num segundo momento" loading="lazy">
+        </div>
         <article class="c2-memory">
           <div class="c2-symbol">✧ ♡ ✧</div>
           <div class="c2-kicker">01 — OS NOSSOS MOMENTOS</div>
@@ -234,6 +270,7 @@
           <div class="c2-symbol">🕯</div>
           <div class="c2-kicker">02 — UMA NOITE PARA RECORDAR</div>
           <h3>Salgadinhos à luz das velas.</h3>
+          <img class="c2-photo" src="assets/noite-velas.jpg" alt="A mesa iluminada à luz das velas naquela noite" loading="lazy">
           <p>Como esquecer aquele momento à luz das velas? Nós os dois, a partilhar salgadinhos, conversas e sorrisos. Não precisávamos de muito: a companhia um do outro já tornava aquela noite especial. Talvez seja isso que torna uma memória tão nossa: os detalhes simples que ficam no coração.</p>
         </article>
 
@@ -265,6 +302,8 @@
     </section>
 
 
+    </div>
+
     </main>
 
     <!-- RODAPÉ -->
@@ -279,6 +318,25 @@
         <span>2026 · Para Noémia ♡</span>
 
     </footer>
+
+
+  <script>
+    (() => {
+      const one = document.getElementById('chapter-one');
+      const two = document.getElementById('chapter-two');
+      const menu = document.querySelector('.chapter-nav details');
+      const choices = document.querySelectorAll('.chapter-options button');
+      function showChapter(which) {
+        const isOne = which === 'one';
+        one.hidden = !isOne;
+        two.hidden = isOne;
+        choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.chapter === which)));
+        menu.open = false;
+        window.scrollTo({top:0,behavior:'smooth'});
+      }
+      choices.forEach(button => button.addEventListener('click', () => showChapter(button.dataset.chapter)));
+    })();
+  </script>
 
 </body>
 </html>

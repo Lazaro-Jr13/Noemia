@@ -61,7 +61,7 @@
     <div id="stars"></div>
     <div id="hearts"></div>
 
-    <div id="chapter-one" class="chapter-view">
+    <div id="chapter-one-hero" class="chapter-view chapter-one-view">
     <!-- ABERTURA -->
     <header class="hero">
 
@@ -101,9 +101,11 @@
         </div>
 
     </header>
+    </div>
 
     <!-- CARTA -->
     <main id="letter">
+    <div id="chapter-one-content" class="chapter-view chapter-one-view">
 
         <section class="letter-section">
 
@@ -322,13 +324,13 @@
 
   <script>
     (() => {
-      const one = document.getElementById('chapter-one');
+      const one = document.querySelectorAll('.chapter-one-view');
       const two = document.getElementById('chapter-two');
       const menu = document.querySelector('.chapter-nav details');
       const choices = document.querySelectorAll('.chapter-options button');
       function showChapter(which) {
         const isOne = which === 'one';
-        one.hidden = !isOne;
+        one.forEach(view => { view.hidden = !isOne; });
         two.hidden = isOne;
         choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.chapter === which)));
         menu.open = false;

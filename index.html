@@ -29,6 +29,7 @@
         <button type="button" data-chapter="one" aria-pressed="true">Capítulo 1 · Uma confissão</button>
         <button type="button" data-chapter="two" aria-pressed="false">Capítulo 2 · Oficialmente namorados</button>
         <button type="button" data-chapter="three" aria-pressed="false">Capítulo 3 · Sobre minhas maluquices</button>
+        <button type="button" data-chapter="four" aria-pressed="false">Capítulo 4 · Um carinho mesmo à distância</button>
       </div>
     </details>
   </nav>
@@ -350,6 +351,47 @@
       </section>
     </div>
 
+
+    <div id="chapter-four" class="chapter-view" hidden>
+      <section id="chapter-four-section" aria-labelledby="c4-title">
+        <style>
+          #chapter-four-section{min-height:100vh;padding:clamp(85px,12vw,120px) 22px 90px;background:radial-gradient(circle at 15% 10%,#75445a55,transparent 35%),linear-gradient(145deg,#1b111a,#392333 58%,#170e16);color:#fff4f2;text-align:center}
+          #chapter-four-section .c4-wrap{max-width:780px;margin:auto}
+          #chapter-four-section .c4-kicker{font:11px 'DM Sans',Arial,sans-serif;letter-spacing:.23em;text-transform:uppercase;color:#d8ad8d}
+          #chapter-four-section h2{font:400 clamp(42px,8vw,72px)/1.05 'Cormorant Garamond',Georgia,serif;color:#f4d7df;margin:22px 0 12px}
+          #chapter-four-section .c4-subtitle{font:italic 19px 'Cormorant Garamond',Georgia,serif;color:#c9a879;margin:0 0 34px}
+          #chapter-four-section figure{margin:0 auto 34px;max-width:530px;padding:10px;background:#fff8f3;border:1px solid #e8c8d1;box-shadow:0 24px 65px #0007}
+          #chapter-four-section figure img{display:block;width:100%;height:auto;max-height:780px;object-fit:contain}
+          #chapter-four-section figcaption{font:italic 15px 'Cormorant Garamond',Georgia,serif;color:#755565;padding:10px 6px 2px}
+          #chapter-four-section .c4-card{max-width:700px;margin:0 auto;padding:clamp(26px,6vw,52px);text-align:left;border:1px solid #c9a87966;background:linear-gradient(145deg,#fff1f010,#fff1f004);box-shadow:0 25px 80px #0005}
+          #chapter-four-section .c4-card p{font:400 clamp(19px,3.5vw,24px)/1.85 'Cormorant Garamond',Georgia,serif;color:#eadde2;margin:0 0 22px}
+          #chapter-four-section .c4-card p:last-child{margin-bottom:0}
+          #chapter-four-section .c4-heart{font-size:34px;color:#e8a8b8;margin:30px 0 14px;animation:c4pulse 2s infinite}
+          #chapter-four-section .c4-signature{font:italic 18px 'Cormorant Garamond',Georgia,serif;color:#c9a879}
+          @keyframes c4pulse{50%{transform:scale(1.18)}}
+          @media(prefers-reduced-motion:reduce){#chapter-four-section .c4-heart{animation:none}}
+        </style>
+        <div class="c4-wrap">
+          <div class="c4-kicker">04 — UM MOMENTO NOSSO</div>
+          <h2 id="c4-title">Um carinho mesmo<br>à distância. <span class="c4-heart">♡</span></h2>
+          <p class="c4-subtitle">Mesmo através de uma tela, encontro motivos para sorrir.</p>
+          <figure>
+            <img src="assets/capitulo-4.jpg" alt="Fotografia de uma chamada entre Noémia e Lázaro" loading="lazy">
+            <figcaption>Um instante simples que merece ficar guardado. ♡</figcaption>
+          </figure>
+          <article class="c4-card">
+            <p>Enquanto te vejo dormir, fico aqui a admirar-te em silêncio. ❤️🥹</p>
+            <p>Talvez nem imagines o quanto gosto de ti. Há algo tão especial em poder terminar o meu dia a olhar para esse rostinho, mesmo que seja através de uma tela.</p>
+            <p>Queria estar aí, pertinho de ti, fazer-te um carinho, dar-te um beijo na testa e garantir que dormisses bem.</p>
+            <p>Descansa, meu amor. Que os teus sonhos sejam tão bonitos quanto o sorriso que colocas no meu rosto. ❤️</p>
+            <p><strong>Se pudesse escolher onde estar agora, seria ao teu lado.</strong> 🥺❤️</p>
+          </article>
+          <div class="c4-heart" aria-hidden="true">♥</div>
+          <p class="c4-signature">“Não preciso que estejas acordada para sentir a tua presença. Até no teu silêncio, encontro motivos para sorrir.”</p>
+        </div>
+      </section>
+    </div>
+
     </main>
 
     <!-- RODAPÉ -->
@@ -371,6 +413,7 @@
       const one = document.querySelectorAll('.chapter-one-view');
       const two = document.getElementById('chapter-two');
       const three = document.getElementById('chapter-three');
+      const four = document.getElementById('chapter-four');
       const menu = document.querySelector('.chapter-nav details');
       const choices = document.querySelectorAll('.chapter-options button');
       function showChapter(which) {
@@ -378,6 +421,7 @@
         one.forEach(view => { view.hidden = !isOne; });
         two.hidden = which !== 'two';
         three.hidden = which !== 'three';
+        four.hidden = which !== 'four';
         choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.chapter === which)));
         menu.open = false;
         window.scrollTo({top:0,behavior:'smooth'});

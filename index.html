@@ -30,6 +30,7 @@
         <button type="button" data-chapter="two" aria-pressed="false">Capítulo 2 · Oficialmente namorados</button>
         <button type="button" data-chapter="three" aria-pressed="false">Capítulo 3 · Sobre minhas maluquices</button>
         <button type="button" data-chapter="four" aria-pressed="false">Capítulo 4 · Um carinho mesmo à distância</button>
+        <button type="button" data-chapter="five" aria-pressed="false">Capítulo 5 · As nossas brincadeiras</button>
       </div>
     </details>
   </nav>
@@ -379,10 +380,6 @@
             <img src="assets/capitulo-4.jpg" alt="Fotografia de uma chamada entre Noémia e Lázaro" loading="lazy">
             <figcaption>Um instante simples que merece ficar guardado. ♡</figcaption>
           </figure>
-          <figure>
-            <img src="assets/maos-noemia.jpg" alt="Mãos dadas num gesto de carinho e cumplicidade" loading="lazy">
-            <figcaption>“Entre tantos caminhos, o que mais importa é ter alguém cuja mão nos faça sentir que nunca estamos sozinhos. Que o carinho seja constante, a cumplicidade verdadeira e o amor cada vez mais forte. ♡”</figcaption>
-          </figure>
           <article class="c4-card">
             <p>Enquanto te vejo dormir, fico aqui a admirar-te em silêncio. ❤️🥹</p>
             <p>Talvez nem imagines o quanto gosto de ti. Há algo tão especial em poder terminar o meu dia a olhar para esse rostinho, mesmo que seja através de uma tela.</p>
@@ -392,6 +389,44 @@
           </article>
           <div class="c4-heart" aria-hidden="true">♥</div>
           <p class="c4-signature">“Não preciso que estejas acordada para sentir a tua presença. Até no teu silêncio, encontro motivos para sorrir.”</p>
+        </div>
+      </section>
+    </div>
+
+    <div id="chapter-five" class="chapter-view" hidden>
+      <section id="chapter-five-section" aria-labelledby="c5-title">
+        <style>
+          #chapter-five-section{min-height:100vh;padding:clamp(85px,12vw,120px) 22px 90px;background:radial-gradient(circle at 85% 12%,#8b536255,transparent 34%),linear-gradient(145deg,#20121d,#452638 58%,#170e16);color:#fff4f2;text-align:center}
+          #chapter-five-section .c5-wrap{max-width:780px;margin:auto}
+          #chapter-five-section .c5-kicker{font:11px 'DM Sans',Arial,sans-serif;letter-spacing:.23em;text-transform:uppercase;color:#d8ad8d}
+          #chapter-five-section h2{font:400 clamp(42px,8vw,72px)/1.05 'Cormorant Garamond',Georgia,serif;color:#f4d7df;margin:22px 0 12px}
+          #chapter-five-section .c5-subtitle{font:italic 19px 'Cormorant Garamond',Georgia,serif;color:#c9a879;margin:0 0 34px}
+          #chapter-five-section figure{margin:0 auto 34px;max-width:530px;padding:10px;background:#fff8f3;border:1px solid #e8c8d1;box-shadow:0 24px 65px #0007}
+          #chapter-five-section figure img{display:block;width:100%;height:auto;max-height:780px;object-fit:contain}
+          #chapter-five-section figcaption{font:italic 15px 'Cormorant Garamond',Georgia,serif;color:#755565;padding:10px 6px 2px}
+          #chapter-five-section .c5-card{max-width:700px;margin:0 auto;padding:clamp(26px,6vw,52px);text-align:left;border:1px solid #c9a87966;background:linear-gradient(145deg,#fff1f010,#fff1f004);box-shadow:0 25px 80px #0005}
+          #chapter-five-section .c5-card p{font:400 clamp(19px,3.5vw,24px)/1.85 'Cormorant Garamond',Georgia,serif;color:#eadde2;margin:0 0 22px}
+          #chapter-five-section .c5-card p:last-child{margin-bottom:0}
+          #chapter-five-section .c5-heart{font-size:34px;color:#e8a8b8;margin:30px 0 14px}
+          #chapter-five-section .c5-signature{font:italic 18px 'Cormorant Garamond',Georgia,serif;color:#c9a879}
+        </style>
+        <div class="c5-wrap">
+          <div class="c5-kicker">05 — AS NOSSAS MEMÓRIAS</div>
+          <h2 id="c5-title">As nossas<br>brincadeiras. <span class="c5-heart">♡</span></h2>
+          <p class="c5-subtitle">Porque até as pequenas maluquices merecem ficar guardadas.</p>
+          <figure>
+            <img src="assets/maos-noemia.jpg" alt="Mãos dadas num gesto de carinho e cumplicidade" loading="lazy">
+            <figcaption>Um carinho que fica nas mãos e uma lembrança que fica no coração. ♡</figcaption>
+          </figure>
+          <article class="c5-card">
+            <p>Gosto das nossas brincadeiras, das provocações inesperadas e daquelas gargalhadas que aparecem quando menos esperamos. ❤️</p>
+            <p>Até quando me sujas com sorvete só para me provocar, transformas um momento simples numa memória que dá vontade de repetir. 🍦😂</p>
+            <p>Talvez seja isso que torna tudo tão nosso: não precisamos de grandes planos para sermos felizes. Às vezes, basta estarmos juntos, brincar, rir e aproveitar cada instante.</p>
+            <p>Quero continuar a colecionar esses momentos contigo — os carinhos, as brincadeiras, as pequenas maluquices e todas as histórias que ainda vamos viver.</p>
+            <p><strong>Que nunca nos faltem motivos para rir um do outro e, no fim, acabar sempre juntinhos.</strong> ❤️</p>
+          </article>
+          <div class="c5-heart" aria-hidden="true">♥</div>
+          <p class="c5-signature">“As melhores lembranças são aquelas em que até a bagunça vira carinho.”</p>
         </div>
       </section>
     </div>
@@ -418,6 +453,7 @@
       const two = document.getElementById('chapter-two');
       const three = document.getElementById('chapter-three');
       const four = document.getElementById('chapter-four');
+      const five = document.getElementById('chapter-five');
       const menu = document.querySelector('.chapter-nav details');
       const choices = document.querySelectorAll('.chapter-options button');
       function showChapter(which) {
@@ -426,6 +462,7 @@
         two.hidden = which !== 'two';
         three.hidden = which !== 'three';
         four.hidden = which !== 'four';
+        five.hidden = which !== 'five';
         choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.chapter === which)));
         menu.open = false;
         window.scrollTo({top:0,behavior:'smooth'});

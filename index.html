@@ -508,7 +508,7 @@
         three: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
         four: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
         five: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
-        six: './Jay%20Arghh%20-%20Amar%20De%20Novo%20(feat.%20Nelson%20Nhachungue).mp3'
+        six: 'https://lazaro-jr13.github.io/Noemia/Jay%20Arghh%20-%20Amar%20De%20Novo%20(feat.%20Nelson%20Nhachungue).mp3?v=2'
       };
       function showChapter(which) {
         const isOne = which === 'one';
@@ -522,6 +522,7 @@
         if (music && chapterTracks[which]) {
           const nextTrack = new URL(chapterTracks[which], window.location.href).href;
           if (music.src !== nextTrack) {
+            music.pause();
             music.src = chapterTracks[which];
             music.load();
           }

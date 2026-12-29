@@ -31,6 +31,7 @@
         <button type="button" data-chapter="three" aria-pressed="false">Capítulo 3 · Sobre minhas maluquices</button>
         <button type="button" data-chapter="four" aria-pressed="false">Capítulo 4 · Um carinho mesmo à distância</button>
         <button type="button" data-chapter="five" aria-pressed="false">Capítulo 5 · As nossas brincadeiras</button>
+        <button type="button" data-chapter="six" aria-pressed="false">Capítulo 6 · Depois de tudo, coisas boas</button>
       </div>
     </details>
   </nav>
@@ -433,6 +434,43 @@
       </section>
     </div>
 
+    <div id="chapter-six" class="chapter-view" hidden>
+      <section id="chapter-six-section" aria-labelledby="c6-title">
+        <style>
+          #chapter-six-section{min-height:100vh;padding:clamp(90px,13vw,135px) 22px 100px;background:radial-gradient(circle at 15% 12%,#d7b77b30,transparent 30%),radial-gradient(circle at 90% 85%,#b56f8240,transparent 34%),linear-gradient(145deg,#17131a,#302333 52%,#17131a);color:#fff7ef;text-align:center;position:relative;overflow:hidden}
+          #chapter-six-section:before,#chapter-six-section:after{content:"♡";position:absolute;color:#e6c99a20;font:clamp(130px,24vw,260px) Georgia,serif;pointer-events:none}
+          #chapter-six-section:before{top:5%;left:-2%;transform:rotate(-18deg)}
+          #chapter-six-section:after{right:-3%;bottom:3%;transform:rotate(16deg)}
+          #chapter-six-section .c6-wrap{max-width:820px;margin:auto;position:relative;z-index:1}
+          #chapter-six-section .c6-kicker{font:11px 'DM Sans',Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#d8b987}
+          #chapter-six-section h2{font:400 clamp(43px,8vw,76px)/1.02 'Cormorant Garamond',Georgia,serif;color:#f4d7df;margin:24px 0 14px}
+          #chapter-six-section .c6-subtitle{font:italic 20px 'Cormorant Garamond',Georgia,serif;color:#d9bb91;margin:0 0 38px}
+          #chapter-six-section .c6-card{max-width:730px;margin:auto;padding:clamp(28px,6vw,58px);text-align:left;border:1px solid #d8b98777;background:linear-gradient(145deg,#fff9f010,#fff9f005);box-shadow:0 25px 90px #0006;backdrop-filter:blur(5px)}
+          #chapter-six-section .c6-card p{font:400 clamp(20px,3.6vw,25px)/1.9 'Cormorant Garamond',Georgia,serif;color:#f0e4e3;margin:0 0 25px}
+          #chapter-six-section .c6-card p:last-child{margin-bottom:0}
+          #chapter-six-section .c6-divider{width:74px;height:1px;background:#d8b987;margin:35px auto}
+          #chapter-six-section .c6-heart{font-size:34px;color:#e8a8b8;margin:28px 0 12px}
+          #chapter-six-section .c6-signature{font:italic 19px 'Cormorant Garamond',Georgia,serif;color:#d9bb91}
+        </style>
+        <div class="c6-wrap">
+          <div class="c6-kicker">06 — UM NOVO CAPÍTULO</div>
+          <h2 id="c6-title">Depois de tudo,<br>coisas boas. <span class="c6-heart">♡</span></h2>
+          <p class="c6-subtitle">Porque nem todos os caminhos certos começam como imaginámos.</p>
+          <article class="c6-card">
+            <p>COISAS BOAS TAMBÉM ACONTECEM DEPOIS DO PLANO QUE DEU ERRADO, DA PORTA FECHADA, DO CICLO QUE SE ENCERROU.</p>
+            <div class="c6-divider"></div>
+            <p>ALGUMAS VOLTAS QUE O MUNDO DÁ TE LEVAM PRA LONGE DO QUE VOCÊ PLANEJA E PARA PERTO DO QUE VOCÊ PRECISA.</p>
+            <div class="c6-divider"></div>
+            <p>A GENTE NÃO MERECIA TER VIVIDO ALGUMAS COISAS.</p>
+            <div class="c6-divider"></div>
+            <p>MAS A GENTE MERECE TUDO DE BOM QUE VAI CHEGAR. ❤️</p>
+          </article>
+          <div class="c6-heart" aria-hidden="true">♥</div>
+          <p class="c6-signature">Que o melhor ainda esteja à nossa espera. ♡</p>
+        </div>
+      </section>
+    </div>
+
     </main>
 
     <!-- RODAPÉ -->
@@ -456,6 +494,7 @@
       const three = document.getElementById('chapter-three');
       const four = document.getElementById('chapter-four');
       const five = document.getElementById('chapter-five');
+      const six = document.getElementById('chapter-six');
       const menu = document.querySelector('.chapter-nav details');
       const choices = document.querySelectorAll('.chapter-options button');
       function showChapter(which) {
@@ -465,6 +504,7 @@
         three.hidden = which !== 'three';
         four.hidden = which !== 'four';
         five.hidden = which !== 'five';
+        six.hidden = which !== 'six';
         choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.chapter === which)));
         menu.open = false;
         window.scrollTo({top:0,behavior:'smooth'});

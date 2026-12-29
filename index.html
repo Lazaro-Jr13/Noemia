@@ -497,6 +497,15 @@
       const six = document.getElementById('chapter-six');
       const menu = document.querySelector('.chapter-nav details');
       const choices = document.querySelectorAll('.chapter-options button');
+      const music = document.getElementById('backgroundMusic');
+      const chapterTracks = {
+        one: './all-of-me.mp3',
+        two: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+        three: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+        four: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+        five: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
+        six: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3'
+      };
       function showChapter(which) {
         const isOne = which === 'one';
         one.forEach(view => { view.hidden = !isOne; });
@@ -506,6 +515,14 @@
         five.hidden = which !== 'five';
         six.hidden = which !== 'six';
         choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.chapter === which)));
+        if (music && chapterTracks[which]) {
+          const nextTrack = new URL(chapterTracks[which], window.location.href).href;
+          if (music.src !== nextTrack) {
+            music.src = chapterTracks[which];
+            music.load();
+          }
+          music.play().catch(() => {});
+        }
         menu.open = false;
         window.scrollTo({top:0,behavior:'smooth'});
       }

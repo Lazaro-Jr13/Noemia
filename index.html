@@ -547,7 +547,7 @@
           <div class="c8-kicker">08 — UM COMBINADO ENTRE NÓS</div>
           <h2 id="c8-title">Minhas regras<br>como namorado. <span style="color:#e8a8b8">♡</span></h2>
           <p class="c8-intro">Não são regras para te prender. São formas de te mostrar como gosto de cuidar da nossa relação.</p>
-          <p class="c8-hint">DESLIZA PARA O LADO E DESCOBRE CADA MENSAGEM →</p>
+          
           <div class="c8-track" id="c8-track" aria-label="Mensagens do capítulo. Desliza horizontalmente para avançar.">
             <article class="c8-slide"><div class="c8-number">01 / 10</div><h3>Liberdade e confiança</h3><p>Você não precisa da minha permissão para sair. Só me avisa, porque gosto de saber que estás bem.</p><div class="c8-mark">♡</div></article>
             <article class="c8-slide"><div class="c8-number">02 / 10</div><h3>Não quero que te sintas pressionada</h3><p>Estás ocupada? Avisa-me, por favor. Assim sei que estás apenas sem tempo e não fico a sentir que estou a ser ignorado.</p><div class="c8-mark">♡</div></article>
@@ -605,7 +605,7 @@
             <article class="c9-slide"><div class="c9-number">05 / 05</div><h3>Quinto: se eu te escolho, escolho-te todos os dias.</h3><p>Porque não quero uma história temporária. Quero algo real, duradouro, que continue a ser escolhido e cuidado mesmo com o passar do tempo.</p><div class="c9-mark">♥</div></article>
           </div>
           <div class="c9-controls"><button type="button" id="c9-prev" aria-label="Mensagem anterior">‹</button><span class="c9-count" id="c9-count">1 / 5</span><button type="button" id="c9-next" aria-label="Mensagem seguinte">›</button></div>
-          <p class="c9-end">Não prometo uma relação perfeita, mas prometo que a minha escolha será verdadeira. Se és tu, quero que continues a ser tu, todos os dias. ♡<br><br>Com amor, Lázaro Jr.</p>
+          <p class="c9-end">Não prometo uma relação perfeita, mas prometo que a minha escolha será verdadeira. Se és tu, quero que continues a ser tu, todos os dias. ♡</p>
         </div>
         <script>
           (()=>{const track=document.getElementById('c9-track');if(!track||track.dataset.ready)return;track.dataset.ready='1';const slides=[...track.querySelectorAll('.c9-slide')],count=document.getElementById('c9-count');let current=0;const go=n=>{current=Math.max(0,Math.min(slides.length-1,n));slides[current].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});count.textContent=(current+1)+' / '+slides.length};document.getElementById('c9-prev').addEventListener('click',()=>go(current-1));document.getElementById('c9-next').addEventListener('click',()=>go(current+1));track.addEventListener('scroll',()=>{const center=track.scrollLeft+track.clientWidth/2;let best=0,dist=Infinity;slides.forEach((slide,i)=>{const d=Math.abs(slide.offsetLeft+slide.offsetWidth/2-center);if(d<dist){dist=d;best=i}});current=best;count.textContent=(current+1)+' / '+slides.length},{passive:true})})();

@@ -664,11 +664,11 @@
 
         <div class="footer-line"></div>
 
-        <p>ESCRITO COM CARINHO</p>
+        <p id="footer-kicker">ESCRITO COM CARINHO</p>
 
-        <h2>Lázaro Jr.</h2>
+        <h2 id="footer-author">Lázaro Jr.</h2>
 
-        <span>2026 · Para Noémia ♡</span>
+        <span id="footer-dedication">2026 · Para Noémia ♡</span>
 
     </footer>
 
@@ -688,6 +688,9 @@
       const menu = document.querySelector('.chapter-nav details');
       const choices = document.querySelectorAll('.chapter-options button');
       const music = document.getElementById('backgroundMusic');
+      const footerKicker = document.getElementById('footer-kicker');
+      const footerAuthor = document.getElementById('footer-author');
+      const footerDedication = document.getElementById('footer-dedication');
       const chapterTracks = {
         one: './all-of-me.mp3',
         two: './02.%20Jay%20Arghh%20-%20S%C3%B3%20Vejo%20A%20Ti.mp3',
@@ -700,6 +703,12 @@
       };
       function showChapter(which) {
         const isOne = which === 'one';
+        if (footerKicker && footerAuthor && footerDedication) {
+          const isNoemiaRules = which === 'ten';
+          footerKicker.textContent = isNoemiaRules ? 'ESCRITO POR' : 'ESCRITO COM CARINHO';
+          footerAuthor.textContent = isNoemiaRules ? 'Noémia' : 'Lázaro Jr.';
+          footerDedication.textContent = isNoemiaRules ? '2026 · As tuas regras ♡' : '2026 · Para Noémia ♡';
+        }
         one.forEach(view => { view.hidden = !isOne; });
         two.hidden = which !== 'two';
         three.hidden = which !== 'three';

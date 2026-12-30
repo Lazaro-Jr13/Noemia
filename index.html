@@ -634,6 +634,11 @@
           #chapter-ten-section .c10-controls button{border:1px solid #d8b98788;background:#ffffff0d;color:#fff4f2;border-radius:50%;width:43px;height:43px;font-size:20px;cursor:pointer}
           #chapter-ten-section .c10-count{font:12px 'DM Sans',Arial,sans-serif;color:#d9bb91;min-width:52px}
           #chapter-ten-section .c10-end{font:italic 19px 'Cormorant Garamond',Georgia,serif;color:#d9bb91;margin:34px 0 0}
+          #chapter-ten-section .c10-response{max-width:720px;margin:58px auto 12px;padding:clamp(25px,5vw,46px);border:1px solid #d9bb914d;border-radius:22px;background:linear-gradient(145deg,#ffffff0c,#d9bb9108);text-align:left;box-shadow:0 18px 55px #00000024}
+          #chapter-ten-section .c10-response h3{font:500 clamp(27px,4.5vw,39px)/1.2 'Cormorant Garamond',Georgia,serif;color:#fff0e8;margin:13px 0 22px}
+          #chapter-ten-section .c10-response p{font:400 clamp(18px,2.8vw,21px)/1.8 'Cormorant Garamond',Georgia,serif;color:#f0e4e3;margin:0 0 17px}
+          #chapter-ten-section .c10-response .c10-mark{margin-top:20px}
+          #chapter-ten-section .c10-response-sign{display:block;margin-top:10px;text-align:right;font:italic 16px 'Cormorant Garamond',Georgia,serif;color:#d9bb91}
           @media(max-width:520px){#chapter-ten-section .c10-slide{min-height:410px;flex-basis:86vw}#chapter-ten-section .c10-track{padding-left:7vw;padding-right:7vw}}
         </style>
         <div class="c10-wrap">
@@ -650,6 +655,14 @@
           </div>
           <div class="c10-controls"><button type="button" id="c10-prev" aria-label="Regra anterior">‹</button><span class="c10-count" id="c10-count">1 / 6</span><button type="button" id="c10-next" aria-label="Regra seguinte">›</button></div>
           <p class="c10-end">Amar muito, mas nunca precisar de implorar pelo mínimo. ♡</p>
+          <section class="c10-response" aria-labelledby="c10-response-title">
+            <div class="c10-kicker">E ESTA É A MINHA RESPOSTA</div>
+            <h3 id="c10-response-title">O que te quero dizer, meu amor… <span style="color:#e8a8b8">♡</span></h3>
+            <p>Gostei das tuas regras, meu amor. E concordo com muita coisa que escreveste. Também quero que a nossa relação seja construída com respeito, fidelidade, carinho, compreensão e, acima de tudo, reciprocidade. Sei que nenhum de nós é perfeito, mas acredito que, quando existe amor, os dois devem estar dispostos a reconhecer os erros e melhorar. Não quero que sejamos apenas namorados, quero que sejamos companheiros, que saibamos conversar, apoiar-nos e escolher um ao outro todos os dias.</p>
+            <p>Afinal, quero que o nosso relacionamento seja um lugar onde os dois se sintam amados, valorizados e seguros.</p>
+            <div class="c10-mark">♡</div>
+            <span class="c10-response-sign">— Lázaro, para Noémia</span>
+          </section>
         </div>
         <script>
           (()=>{const track=document.getElementById('c10-track');if(!track||track.dataset.ready)return;track.dataset.ready='1';const slides=[...track.querySelectorAll('.c10-slide')],count=document.getElementById('c10-count');let current=0;const go=n=>{current=Math.max(0,Math.min(slides.length-1,n));slides[current].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});count.textContent=(current+1)+' / '+slides.length};document.getElementById('c10-prev').addEventListener('click',()=>go(current-1));document.getElementById('c10-next').addEventListener('click',()=>go(current+1));track.addEventListener('scroll',()=>{const center=track.scrollLeft+track.clientWidth/2;let best=0,dist=Infinity;slides.forEach((slide,i)=>{const d=Math.abs(slide.offsetLeft+slide.offsetWidth/2-center);if(d<dist){dist=d;best=i}});current=best;count.textContent=(current+1)+' / '+slides.length},{passive:true})})();
@@ -705,9 +718,9 @@
         const isOne = which === 'one';
         if (footerKicker && footerAuthor && footerDedication) {
           const isNoemiaRules = which === 'ten';
-          footerKicker.textContent = isNoemiaRules ? 'ESCRITO POR' : 'ESCRITO COM CARINHO';
-          footerAuthor.textContent = isNoemiaRules ? 'Noémia' : 'Lázaro Jr.';
-          footerDedication.textContent = isNoemiaRules ? '2026 · As tuas regras ♡' : '2026 · Para Noémia ♡';
+          footerKicker.textContent = isNoemiaRules ? 'AS TUAS REGRAS · A MINHA RESPOSTA' : 'ESCRITO COM CARINHO';
+          footerAuthor.textContent = isNoemiaRules ? 'Noémia & Lázaro' : 'Lázaro Jr.';
+          footerDedication.textContent = isNoemiaRules ? '2026 · Uma conversa de amor ♡' : '2026 · Para Noémia ♡';
         }
         one.forEach(view => { view.hidden = !isOne; });
         two.hidden = which !== 'two';

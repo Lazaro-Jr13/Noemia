@@ -33,6 +33,7 @@
         <button type="button" data-chapter="five" aria-pressed="false">Capítulo 5 · As nossas brincadeiras</button>
         <button type="button" data-chapter="six" aria-pressed="false">Capítulo 6 · Depois de tudo, coisas boas</button>
         <button type="button" data-chapter="seven" aria-pressed="false">Capítulo 7 · Não sei ser diferente daquilo que sou</button>
+        <button type="button" data-chapter="eight" aria-pressed="false">Capítulo 8 · Minhas regras como namorado</button>
       </div>
     </details>
   </nav>
@@ -517,6 +518,56 @@
       </section>
     </div>
 
+
+    <div id="chapter-eight" class="chapter-view" hidden>
+      <section id="chapter-eight-section" aria-labelledby="c8-title">
+        <style>
+          #chapter-eight-section{min-height:100vh;padding:clamp(88px,13vw,130px) 18px 90px;background:radial-gradient(circle at 12% 10%,#d9a9b833,transparent 32%),linear-gradient(145deg,#171119,#392536 55%,#171119);color:#fff7f3;text-align:center;overflow:hidden}
+          #chapter-eight-section .c8-wrap{max-width:900px;margin:auto}
+          #chapter-eight-section .c8-kicker{font:11px 'DM Sans',Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#d8b987}
+          #chapter-eight-section h2{font:400 clamp(42px,8vw,72px)/1.04 'Cormorant Garamond',Georgia,serif;color:#f4d7df;margin:22px 0 12px}
+          #chapter-eight-section .c8-intro{font:italic 19px 'Cormorant Garamond',Georgia,serif;color:#d9bb91;margin:0 auto 30px}
+          #chapter-eight-section .c8-hint{font:11px 'DM Sans',Arial,sans-serif;letter-spacing:.08em;color:#cbb8c1;margin:0 0 13px}
+          #chapter-eight-section .c8-track{display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px max(4px,calc((100% - 590px)/2)) 22px;touch-action:pan-x;scroll-behavior:smooth}
+          #chapter-eight-section .c8-track::-webkit-scrollbar{display:none}
+          #chapter-eight-section .c8-slide{flex:0 0 min(82vw,590px);min-height:390px;scroll-snap-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:clamp(28px,6vw,58px);border:1px solid #d8b98777;background:linear-gradient(145deg,#fff9f012,#fff9f006);box-shadow:0 25px 75px #0006;position:relative}
+          #chapter-eight-section .c8-number{font:11px 'DM Sans',Arial,sans-serif;letter-spacing:.2em;color:#d8b987;margin-bottom:26px}
+          #chapter-eight-section .c8-slide h3{font:400 clamp(27px,5vw,40px)/1.18 'Cormorant Garamond',Georgia,serif;color:#f4d7df;margin:0 0 20px}
+          #chapter-eight-section .c8-slide p{font:400 clamp(19px,3.5vw,25px)/1.75 'Cormorant Garamond',Georgia,serif;color:#f0e4e3;margin:0;max-width:480px}
+          #chapter-eight-section .c8-mark{font-size:27px;color:#e8a8b8;margin-top:28px}
+          #chapter-eight-section .c8-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin:8px auto 0}
+          #chapter-eight-section .c8-controls button{border:1px solid #d8b98788;background:#ffffff0d;color:#fff4f2;border-radius:50%;width:43px;height:43px;font-size:20px;cursor:pointer}
+          #chapter-eight-section .c8-dots{font:12px 'DM Sans',Arial,sans-serif;color:#d9bb91;min-width:52px}
+          #chapter-eight-section .c8-end{font:italic 19px 'Cormorant Garamond',Georgia,serif;color:#d9bb91;margin:34px 0 0}
+          @media(max-width:520px){#chapter-eight-section .c8-slide{min-height:410px;flex-basis:86vw}#chapter-eight-section .c8-track{padding-left:7vw;padding-right:7vw}}
+          @media(prefers-reduced-motion:reduce){#chapter-eight-section .c8-track{scroll-behavior:auto}}
+        </style>
+        <div class="c8-wrap">
+          <div class="c8-kicker">08 — UM COMBINADO ENTRE NÓS</div>
+          <h2 id="c8-title">Minhas regras<br>como namorado. <span style="color:#e8a8b8">♡</span></h2>
+          <p class="c8-intro">Não são regras para te prender. São formas de te mostrar como gosto de cuidar da nossa relação.</p>
+          <p class="c8-hint">DESLIZA PARA O LADO E DESCOBRE CADA MENSAGEM →</p>
+          <div class="c8-track" id="c8-track" aria-label="Mensagens do capítulo. Desliza horizontalmente para avançar.">
+            <article class="c8-slide"><div class="c8-number">01 / 10</div><h3>Liberdade e confiança</h3><p>Você não precisa da minha permissão para sair. Só me avisa, porque gosto de saber que estás bem.</p><div class="c8-mark">♡</div></article>
+            <article class="c8-slide"><div class="c8-number">02 / 10</div><h3>Não quero que te sintas pressionada</h3><p>Estás ocupada? Avisa-me, por favor. Assim sei que estás apenas sem tempo e não fico a sentir que estou a ser ignorado.</p><div class="c8-mark">♡</div></article>
+            <article class="c8-slide"><div class="c8-number">03 / 10</div><h3>A confiança é preciosa</h3><p>Eu confio em ti. Mas, se me mentires, será muito difícil recuperar a confiança que foi quebrada. Prefiro sempre a verdade, mesmo quando ela custa.</p><div class="c8-mark">♡</div></article>
+            <article class="c8-slide"><div class="c8-number">04 / 10</div><h3>Quando eu me afastar de uma discussão…</h3><p>Não significa que não me importo. Prefiro acalmar-me e voltar de cabeça fria, em vez de gritarmos e não chegarmos a lugar nenhum.</p><div class="c8-mark">♡</div></article>
+            <article class="c8-slide"><div class="c8-number">05 / 10</div><h3>Quero conhecer o teu mundo</h3><p>Não importa se achas os teus interesses bobos. Quero ouvir-te falar sobre eles, conhecer o que gostas e perceber o que te faz feliz.</p><div class="c8-mark">♡</div></article>
+            <article class="c8-slide"><div class="c8-number">06 / 10</div><h3>Podemos resolver as coisas</h3><p>Se eu fizer algo errado, fala comigo. Quero saber para poder reconhecer o meu erro, corrigir o que for possível e aprender contigo.</p><div class="c8-mark">♡</div></article>
+            <article class="c8-slide"><div class="c8-number">07 / 10</div><h3>Namorado e melhor amigo</h3><p>Quero ser teu namorado e também alguém com quem possas conversar, rir e contar. Quero construir essa amizade contigo, respeitando também as tuas outras amizades.</p><div class="c8-mark">♡</div></article>
+            <article class="c8-slide"><div class="c8-number">08 / 10</div><h3>O teu tempo também é teu</h3><p>Queres passar tempo com os teus amigos? Vai, aproveita e diverte-te. Só peço que me avises se fores para algum lugar, por cuidado e consideração.</p><div class="c8-mark">♡</div></article>
+            <article class="c8-slide"><div class="c8-number">09 / 10</div><h3>Nos dias difíceis, ficamos</h3><p>Não quero desistir de nós quando as coisas ficarem difíceis. Mesmo quando estivermos cansados ou com o coração apertado, quero que tentemos conversar, cuidar um do outro e reparar o que se partiu.</p><div class="c8-mark">♡</div></article>
+            <article class="c8-slide"><div class="c8-number">10 / 10</div><h3>Vou torcer sempre por ti</h3><p>Serei um dos teus maiores apoiantes em tudo o que fizeres. Quero ver-te crescer, conquistar os teus sonhos e celebrar cada vitória tua como se fosse minha.</p><div class="c8-mark">♥</div></article>
+          </div>
+          <div class="c8-controls"><button type="button" id="c8-prev" aria-label="Mensagem anterior">‹</button><span class="c8-dots" id="c8-count">1 / 10</span><button type="button" id="c8-next" aria-label="Mensagem seguinte">›</button></div>
+          <p class="c8-end">Mais do que regras, quero que sejam cuidados que escolhemos ter um com o outro. ♡<br><br>Com amor, Lázaro Jr.</p>
+        </div>
+        <script>
+          (()=>{const track=document.getElementById('c8-track');if(!track||track.dataset.ready)return;track.dataset.ready='1';const slides=[...track.querySelectorAll('.c8-slide')],count=document.getElementById('c8-count');let current=0;const go=n=>{current=Math.max(0,Math.min(slides.length-1,n));slides[current].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});count.textContent=(current+1)+' / '+slides.length};document.getElementById('c8-prev').addEventListener('click',()=>go(current-1));document.getElementById('c8-next').addEventListener('click',()=>go(current+1));track.addEventListener('scroll',()=>{const center=track.scrollLeft+track.clientWidth/2;let best=0,dist=Infinity;slides.forEach((slide,i)=>{const d=Math.abs(slide.offsetLeft+slide.offsetWidth/2-center);if(d<dist){dist=d;best=i}});current=best;count.textContent=(current+1)+' / '+slides.length},{passive:true})})();
+        </script>
+      </section>
+    </div>
+
     </main>
 
     <!-- RODAPÉ -->
@@ -542,6 +593,7 @@
       const five = document.getElementById('chapter-five');
       const six = document.getElementById('chapter-six');
       const seven = document.getElementById('chapter-seven');
+      const eight = document.getElementById('chapter-eight');
       const menu = document.querySelector('.chapter-nav details');
       const choices = document.querySelectorAll('.chapter-options button');
       const music = document.getElementById('backgroundMusic');
@@ -563,6 +615,7 @@
         five.hidden = which !== 'five';
         six.hidden = which !== 'six';
         seven.hidden = which !== 'seven';
+        eight.hidden = which !== 'eight';
         choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.chapter === which)));
         if (music && chapterTracks[which]) {
           const nextTrack = new URL(chapterTracks[which], window.location.href).href;

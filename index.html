@@ -34,6 +34,7 @@
         <button type="button" data-chapter="six" aria-pressed="false">Capítulo 6 · Depois de tudo, coisas boas</button>
         <button type="button" data-chapter="seven" aria-pressed="false">Capítulo 7 · Não sei ser diferente daquilo que sou</button>
         <button type="button" data-chapter="eight" aria-pressed="false">Capítulo 8 · Minhas regras como namorado</button>
+        <button type="button" data-chapter="nine" aria-pressed="false">Capítulo 9 · Quando é você, é só você</button>
       </div>
     </details>
   </nav>
@@ -568,6 +569,50 @@
       </section>
     </div>
 
+
+    <div id="chapter-nine" class="chapter-view" hidden>
+      <section id="chapter-nine-section" aria-labelledby="c9-title">
+        <style>
+          #chapter-nine-section{min-height:100vh;padding:clamp(88px,13vw,130px) 18px 90px;background:radial-gradient(circle at 12% 10%,#d9a9b833,transparent 32%),linear-gradient(145deg,#171119,#392536 55%,#171119);color:#fff7f3;text-align:center;overflow:hidden}
+          #chapter-nine-section .c9-wrap{max-width:900px;margin:auto}
+          #chapter-nine-section .c9-kicker{font:11px 'DM Sans',Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#d8b987}
+          #chapter-nine-section h2{font:400 clamp(42px,8vw,72px)/1.04 'Cormorant Garamond',Georgia,serif;color:#f4d7df;margin:22px 0 12px}
+          #chapter-nine-section .c9-intro{font:italic 19px 'Cormorant Garamond',Georgia,serif;color:#d9bb91;margin:0 auto 30px}
+          #chapter-nine-section .c9-hint{font:11px 'DM Sans',Arial,sans-serif;letter-spacing:.08em;color:#cbb8c1;margin:0 0 13px}
+          #chapter-nine-section .c9-track{display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px max(4px,calc((100% - 590px)/2)) 22px;touch-action:pan-x;scroll-behavior:smooth}
+          #chapter-nine-section .c9-track::-webkit-scrollbar{display:none}
+          #chapter-nine-section .c9-slide{flex:0 0 min(82vw,590px);min-height:390px;scroll-snap-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:clamp(28px,6vw,58px);border:1px solid #d8b98777;background:linear-gradient(145deg,#fff9f012,#fff9f006);box-shadow:0 25px 75px #0006}
+          #chapter-nine-section .c9-number{font:11px 'DM Sans',Arial,sans-serif;letter-spacing:.2em;color:#d8b987;margin-bottom:26px}
+          #chapter-nine-section .c9-slide h3{font:400 clamp(27px,5vw,40px)/1.18 'Cormorant Garamond',Georgia,serif;color:#f4d7df;margin:0 0 20px}
+          #chapter-nine-section .c9-slide p{font:400 clamp(19px,3.5vw,25px)/1.75 'Cormorant Garamond',Georgia,serif;color:#f0e4e3;margin:0;max-width:480px}
+          #chapter-nine-section .c9-mark{font-size:27px;color:#e8a8b8;margin-top:28px}
+          #chapter-nine-section .c9-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin:8px auto 0}
+          #chapter-nine-section .c9-controls button{border:1px solid #d8b98788;background:#ffffff0d;color:#fff4f2;border-radius:50%;width:43px;height:43px;font-size:20px;cursor:pointer}
+          #chapter-nine-section .c9-count{font:12px 'DM Sans',Arial,sans-serif;color:#d9bb91;min-width:52px}
+          #chapter-nine-section .c9-end{font:italic 19px 'Cormorant Garamond',Georgia,serif;color:#d9bb91;margin:34px 0 0}
+          @media(max-width:520px){#chapter-nine-section .c9-slide{min-height:410px;flex-basis:86vw}#chapter-nine-section .c9-track{padding-left:7vw;padding-right:7vw}}
+        </style>
+        <div class="c9-wrap">
+          <div class="c9-kicker">09 — ESCOLHA, TODOS OS DIAS</div>
+          <h2 id="c9-title">Quando é você,<br>é só você. <span style="color:#e8a8b8">♡</span></h2>
+          <p class="c9-intro">Cinco certezas sobre a forma como escolho amar.</p>
+          <p class="c9-hint">DESLIZA PARA O LADO E LÊ CADA PROMESSA →</p>
+          <div class="c9-track" id="c9-track" aria-label="Cinco mensagens. Desliza horizontalmente para avançar.">
+            <article class="c9-slide"><div class="c9-number">01 / 05</div><h3>Primeiro: eu não traio.</h3><p>Fidelidade não é um favor. É uma escolha e um compromisso que assumo com a pessoa que amo.</p><div class="c9-mark">♡</div></article>
+            <article class="c9-slide"><div class="c9-number">02 / 05</div><h3>Segundo: quando amo, amo por completo.</h3><p>Não guardo metade de mim para depois. Quando decido amar, entrego-me com verdade, carinho e intenção.</p><div class="c9-mark">♡</div></article>
+            <article class="c9-slide"><div class="c9-number">03 / 05</div><h3>Terceiro: quando é você, é só você.</h3><p>Não fico à procura de outras possibilidades quando já encontrei alguém com quem quero construir algo.</p><div class="c9-mark">♡</div></article>
+            <article class="c9-slide"><div class="c9-number">04 / 05</div><h3>Quarto: não amo pela metade.</h3><p>Não preciso de opções quando já encontrei a pessoa que quero. O meu sentimento não é uma experiência com alternativas.</p><div class="c9-mark">♡</div></article>
+            <article class="c9-slide"><div class="c9-number">05 / 05</div><h3>Quinto: se eu te escolho, escolho-te todos os dias.</h3><p>Porque não quero uma história temporária. Quero algo real, duradouro, que continue a ser escolhido e cuidado mesmo com o passar do tempo.</p><div class="c9-mark">♥</div></article>
+          </div>
+          <div class="c9-controls"><button type="button" id="c9-prev" aria-label="Mensagem anterior">‹</button><span class="c9-count" id="c9-count">1 / 5</span><button type="button" id="c9-next" aria-label="Mensagem seguinte">›</button></div>
+          <p class="c9-end">Não prometo uma relação perfeita, mas prometo que a minha escolha será verdadeira. Se és tu, quero que continues a ser tu, todos os dias. ♡<br><br>Com amor, Lázaro Jr.</p>
+        </div>
+        <script>
+          (()=>{const track=document.getElementById('c9-track');if(!track||track.dataset.ready)return;track.dataset.ready='1';const slides=[...track.querySelectorAll('.c9-slide')],count=document.getElementById('c9-count');let current=0;const go=n=>{current=Math.max(0,Math.min(slides.length-1,n));slides[current].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});count.textContent=(current+1)+' / '+slides.length};document.getElementById('c9-prev').addEventListener('click',()=>go(current-1));document.getElementById('c9-next').addEventListener('click',()=>go(current+1));track.addEventListener('scroll',()=>{const center=track.scrollLeft+track.clientWidth/2;let best=0,dist=Infinity;slides.forEach((slide,i)=>{const d=Math.abs(slide.offsetLeft+slide.offsetWidth/2-center);if(d<dist){dist=d;best=i}});current=best;count.textContent=(current+1)+' / '+slides.length},{passive:true})})();
+        </script>
+      </section>
+    </div>
+
     </main>
 
     <!-- RODAPÉ -->
@@ -594,6 +639,7 @@
       const six = document.getElementById('chapter-six');
       const seven = document.getElementById('chapter-seven');
       const eight = document.getElementById('chapter-eight');
+      const nine = document.getElementById('chapter-nine');
       const menu = document.querySelector('.chapter-nav details');
       const choices = document.querySelectorAll('.chapter-options button');
       const music = document.getElementById('backgroundMusic');
@@ -616,6 +662,7 @@
         six.hidden = which !== 'six';
         seven.hidden = which !== 'seven';
         eight.hidden = which !== 'eight';
+        nine.hidden = which !== 'nine';
         choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.chapter === which)));
         if (music && chapterTracks[which]) {
           const nextTrack = new URL(chapterTracks[which], window.location.href).href;

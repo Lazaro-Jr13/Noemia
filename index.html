@@ -569,7 +569,9 @@
         six.hidden = which !== 'six';
         seven.hidden = which !== 'seven';
         choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.chapter === which)));
-        if (music && chapterTracks[which]) {
+        if (music && which === 'seven') {
+          music.pause();
+        } else if (music && chapterTracks[which]) {
           const nextTrack = new URL(chapterTracks[which], window.location.href).href;
           if (music.src !== nextTrack) {
             music.pause();

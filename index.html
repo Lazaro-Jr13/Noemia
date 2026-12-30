@@ -512,13 +512,7 @@
           </article>
           <div class="c7-heart" aria-hidden="true">♥</div>
           <p class="c7-signature">“Não preciso fingir ser alguém diferente. Só quero que conheças a pessoa que sou.”</p>
-          <div class="c7-music">
-            <p>Uma música para este capítulo · Vício — Mark Exodus</p>
-            <audio controls preload="metadata" style="width:100%;max-width:520px">
-              <source src="./06.%20Mark%20Exodus%20-%20V%C3%ADcio.mp3" type="audio/mpeg">
-              O teu navegador não consegue reproduzir este áudio.
-            </audio>
-          </div>
+          <p class="c7-music-note">♡ Uma música para este capítulo: Vício — Mark Exodus ♡</p>
         </div>
       </section>
     </div>
@@ -570,9 +564,7 @@
         six.hidden = which !== 'six';
         seven.hidden = which !== 'seven';
         choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.chapter === which)));
-        if (music && which === 'seven') {
-          music.pause();
-        } else if (music && chapterTracks[which]) {
+        if (music && chapterTracks[which]) {
           const nextTrack = new URL(chapterTracks[which], window.location.href).href;
           if (music.src !== nextTrack) {
             music.pause();

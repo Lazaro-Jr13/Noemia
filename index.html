@@ -36,6 +36,7 @@
         <button type="button" data-chapter="eight" aria-pressed="false">Capítulo 8 · Minhas regras como namorado</button>
         <button type="button" data-chapter="nine" aria-pressed="false">Capítulo 9 · Quando é você, é só você</button>
         <button type="button" data-chapter="ten" aria-pressed="false">Capítulo 10 · As tuas regras, Noémia</button>
+        <button type="button" data-chapter="eleven" aria-pressed="false">Capítulo 11 · Ao teu lado, até ao pôr do sol</button>
       </div>
     </details>
   </nav>
@@ -678,6 +679,45 @@
       </section>
     </div>
 
+
+    <div id="chapter-eleven" class="chapter-view" hidden>
+      <section id="chapter-eleven-section" aria-labelledby="c11-title">
+        <style>
+          #chapter-eleven-section{min-height:100vh;padding:clamp(82px,11vw,125px) 20px 90px;background:radial-gradient(ellipse at 50% 0%,#7d4b43 0%,#34202a 48%,#160f19 100%);color:#fff5ee;text-align:center;position:relative;overflow:hidden}
+          #chapter-eleven-section .c11-wrap{max-width:850px;margin:auto;position:relative;z-index:1}
+          #chapter-eleven-section .c11-kicker{font:10px 'DM Sans',Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#f0c49c}
+          #chapter-eleven-section h2{font:400 clamp(43px,8vw,78px)/1.02 'Cormorant Garamond',Georgia,serif;color:#fff0e5;margin:22px 0 14px}
+          #chapter-eleven-section .c11-intro{font:italic clamp(18px,3vw,23px)/1.65 'Cormorant Garamond',Georgia,serif;color:#f2d3bd;max-width:620px;margin:0 auto 34px}
+          #chapter-eleven-section .c11-photo-frame{margin:0 auto 38px;max-width:680px;padding:9px;background:linear-gradient(135deg,#f4d3ad,#9b6b60,#f5d9b7);box-shadow:0 25px 75px #0007;transform:rotate(-1deg)}
+          #chapter-eleven-section .c11-photo{display:block;width:100%;height:auto;max-height:820px;object-fit:cover}
+          #chapter-eleven-section .c11-letter{max-width:690px;margin:0 auto;padding:clamp(27px,6vw,55px);text-align:left;background:linear-gradient(145deg,#fffaf00e,#fffaf005);border:1px solid #e8c29a66;box-shadow:0 20px 65px #0003}
+          #chapter-eleven-section .c11-letter p{font:400 clamp(19px,3.3vw,24px)/1.85 'Cormorant Garamond',Georgia,serif;color:#f5e5dc;margin:0 0 20px}
+          #chapter-eleven-section .c11-letter p:last-child{margin-bottom:0}
+          #chapter-eleven-section .c11-heart{font-size:31px;color:#efb9a5;margin-top:30px;animation:c11Pulse 2s infinite}
+          #chapter-eleven-section .c11-end{font:italic 18px 'Cormorant Garamond',Georgia,serif;color:#e9c29f;margin-top:24px}
+          @keyframes c11Pulse{50%{transform:scale(1.16)}}
+          @media(prefers-reduced-motion:reduce){#chapter-eleven-section .c11-heart{animation:none}}
+        </style>
+        <div class="c11-wrap">
+          <div class="c11-kicker">11 — UM FIM DE TARDE QUE QUERO GUARDAR</div>
+          <h2 id="c11-title">Ao teu lado,<br>até ao pôr do sol. <span style="color:#efb9a5">♡</span></h2>
+          <p class="c11-intro">Entre o céu, o mar e o pôr do sol, encontrei um dos meus lugares favoritos: ao teu lado.</p>
+          <figure class="c11-photo-frame">
+            <img class="c11-photo" src="assets/capitulo-11.jpg" alt="Lázaro e Noémia juntos no mar, diante do pôr do sol" loading="lazy">
+          </figure>
+          <article class="c11-letter">
+            <p>Minha Noémia,</p>
+            <p>Há paisagens que são bonitas por si só, mas há momentos que se tornam ainda mais especiais por causa de quem está ao nosso lado. Naquele instante, com o mar à nossa volta e o sol a despedir-se no horizonte, percebi que não precisava de muito para guardar uma lembrança bonita: bastava estar contigo.</p>
+            <p>Não sei quantos pores do sol ainda vamos contemplar juntos, nem quantas praias, passeios e aventuras ainda nos esperam. Mas sei que quero viver muitos desses momentos contigo, construir memórias e continuar a descobrir a beleza das coisas simples quando estamos lado a lado.</p>
+            <p>Porque, no meio de tantos lugares bonitos, é contigo que tudo ganha um significado especial. E se o dia terminar, que nunca nos falte vontade de começar outro juntos.</p>
+            <p>Que esta fotografia nos lembre não apenas de um pôr do sol, mas da felicidade de termos partilhado aquele momento.</p>
+            <div class="c11-heart">♡</div>
+            <div class="c11-end">Com amor, Lázaro.</div>
+          </article>
+        </div>
+      </section>
+    </div>
+
     </main>
 
     <!-- RODAPÉ -->
@@ -706,6 +746,7 @@
       const eight = document.getElementById('chapter-eight');
       const nine = document.getElementById('chapter-nine');
       const ten = document.getElementById('chapter-ten');
+      const eleven = document.getElementById('chapter-eleven');
       const menu = document.querySelector('.chapter-nav details');
       const choices = document.querySelectorAll('.chapter-options button');
       const music = document.getElementById('backgroundMusic');
@@ -720,7 +761,8 @@
         five: './01.%20Jay%20Arghh%20-%20Boa%20Life%20feat.%20Carmen%20Chaquice%20(2020)%20%5BSongo9Dades%5D.mp3',
         six: 'https://lazaro-jr13.github.io/Noemia/06.%20Mark%20Exodus%20-%20V%C3%ADcio.mp3?v=2',
         seven: './06.%20Mark%20Exodus%20-%20V%C3%ADcio.mp3',
-        ten: './02.%20Mark%20Exodus%20-%20Contigo.mp3'
+        ten: './02.%20Mark%20Exodus%20-%20Contigo.mp3',
+        eleven: './02.%20Mark%20Exodus%20-%20Contigo.mp3'
       };
       function showChapter(which) {
         const isOne = which === 'one';
@@ -740,6 +782,7 @@
         eight.hidden = which !== 'eight';
         nine.hidden = which !== 'nine';
         ten.hidden = which !== 'ten';
+        eleven.hidden = which !== 'eleven';
         choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.chapter === which)));
         if (music && chapterTracks[which]) {
           const nextTrack = new URL(chapterTracks[which], window.location.href).href;

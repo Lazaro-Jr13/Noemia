@@ -37,6 +37,7 @@
         <button type="button" data-chapter="nine" aria-pressed="false">Capítulo 9 · Quando é você, é só você</button>
         <button type="button" data-chapter="ten" aria-pressed="false">Capítulo 10 · As tuas regras, Noémia</button>
         <button type="button" data-chapter="eleven" aria-pressed="false">Capítulo 11 · Ao teu lado, até ao pôr do sol</button>
+        <button type="button" data-chapter="twelve" aria-pressed="false">Capítulo 12</button>
       </div>
     </details>
   </nav>
@@ -718,6 +719,38 @@
       </section>
     </div>
 
+
+    <div id="chapter-twelve" class="chapter-view" hidden>
+      <section id="chapter-twelve-section" aria-label="Carta para Noémia">
+        <style>
+          #chapter-twelve-section{min-height:100vh;padding:clamp(88px,12vw,135px) 20px 100px;background:radial-gradient(ellipse at 50% 0%,#704653 0%,#352331 48%,#160f19 100%);color:#fff5f3;text-align:center;position:relative;overflow:hidden}
+          #chapter-twelve-section:before,#chapter-twelve-section:after{content:'♡';position:absolute;color:#efb9c51c;font:clamp(90px,18vw,190px) Georgia,serif;pointer-events:none}
+          #chapter-twelve-section:before{top:7%;left:5%;transform:rotate(-18deg)}
+          #chapter-twelve-section:after{right:5%;bottom:8%;transform:rotate(18deg)}
+          #chapter-twelve-section .c12-wrap{max-width:760px;margin:auto;position:relative;z-index:1}
+          #chapter-twelve-section .c12-letter{padding:clamp(28px,6vw,58px);text-align:left;background:linear-gradient(145deg,#fffaf012,#fffaf006);border:1px solid #e8bdca66;box-shadow:0 24px 75px #0005;backdrop-filter:blur(5px)}
+          #chapter-twelve-section .c12-letter p{font:400 clamp(20px,3.5vw,25px)/1.9 'Cormorant Garamond',Georgia,serif;color:#f5e6e7;margin:0 0 23px}
+          #chapter-twelve-section .c12-letter p:first-child{color:#f3c7d1}
+          #chapter-twelve-section .c12-heart{font-size:34px;text-align:center;color:#efb9c5;margin-top:30px;animation:c12Pulse 2s infinite}
+          @keyframes c12Pulse{50%{transform:scale(1.17)}}
+          @media(prefers-reduced-motion:reduce){#chapter-twelve-section .c12-heart{animation:none}}
+        </style>
+        <div class="c12-wrap">
+          <article class="c12-letter">
+            <p>Querida, se por acaso abrires este capítulo, quero que saibas de uma coisa...</p>
+            <p>Hoje será a primeira noite, desde que te tenho como namorada, em que me vou deitar sem ter a alma tranquila.</p>
+            <p>Não porque tenha deixado de acreditar em nós, mas porque não sei o que estás a pensar, nem que interpretação guardas de mim depois de tudo o que aconteceu.</p>
+            <p>Queria conseguir rir e acreditar que este silêncio não passa de uma brincadeira, como inicialmente cheguei a pensar. Queria acreditar que, a qualquer momento, tudo voltaria ao normal e que ainda poderíamos conversar, sorrir e deixar esse pequeno desentendimento para trás.</p>
+            <p>Mas, no fundo, consigo perceber que talvez não seja uma brincadeira.</p>
+            <p>E sabes o que mais me custa? É deitar-me sem saber o que se passa no teu coração, sem saber se estás magoada, decepcionada ou se simplesmente já não queres conversar comigo.</p>
+            <p>Não queria que o nosso primeiro dia de um novo ano terminasse assim. Não queria que uma situação que poderia ser resolvida com diálogo nos deixasse tão distantes.</p>
+            <p>Só espero que, quando leres estas palavras, consigas compreender que, por trás delas, existe alguém que se importa contigo, que sente a tua falta e que, apesar de tudo, ainda deseja que fiquemos bem.</p>
+            <div class="c12-heart">♡</div>
+          </article>
+        </div>
+      </section>
+    </div>
+
     </main>
 
     <!-- RODAPÉ -->
@@ -747,6 +780,7 @@
       const nine = document.getElementById('chapter-nine');
       const ten = document.getElementById('chapter-ten');
       const eleven = document.getElementById('chapter-eleven');
+      const twelve = document.getElementById('chapter-twelve');
       const menu = document.querySelector('.chapter-nav details');
       const choices = document.querySelectorAll('.chapter-options button');
       const music = document.getElementById('backgroundMusic');
@@ -762,7 +796,8 @@
         six: 'https://lazaro-jr13.github.io/Noemia/06.%20Mark%20Exodus%20-%20V%C3%ADcio.mp3?v=2',
         seven: './06.%20Mark%20Exodus%20-%20V%C3%ADcio.mp3',
         ten: './02.%20Mark%20Exodus%20-%20Contigo.mp3',
-        eleven: './02.%20Mark%20Exodus%20-%20Contigo.mp3'
+        eleven: './02.%20Mark%20Exodus%20-%20Contigo.mp3',
+        twelve: './02.%20Mark%20Exodus%20-%20Contigo.mp3'
       };
       function showChapter(which) {
         const isOne = which === 'one';
@@ -783,6 +818,7 @@
         nine.hidden = which !== 'nine';
         ten.hidden = which !== 'ten';
         eleven.hidden = which !== 'eleven';
+        twelve.hidden = which !== 'twelve';
         choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.chapter === which)));
         if (music && chapterTracks[which]) {
           const nextTrack = new URL(chapterTracks[which], window.location.href).href;
